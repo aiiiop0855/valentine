@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Подруге</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(180deg, #ffe3f0, #fff6fb);
+  overflow: hidden;
+}
+
+.screen {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  animation: fadeIn 0.8s ease;
+  max-width: 420px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #ff7eb6;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(255,126,182,0.35);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.star {
+  position: fixed;
+  top: -20px;
+  font-size: 16px;
+  animation: fall linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(10px);} 
+  to {opacity:1; transform: translateY(0);} 
+}
+</style>
+</head>
+
+<body>
+
+<div id="app" class="screen"></div>
+
+<script>
+const app = document.getElementById('app');
+
+function s1() {
+  app.innerHTML = `
+    <div class="card">
+      <h1>Эй ты 😄</h1>
+      <p>Да‑да, именно ты. Тут для тебя кое‑что есть…</p>
+      <button onclick="s2()">Открыть</button>
+    </div>
+  `;
+}
+
+function s2() {
+  app.innerHTML = `
+    <div class="card">
+      <h1>Факт дня</h1>
+      <p>
+        Хорошая подруга — это когда
+        даже самый странный день
+        становится легче 🤍
+      </p>
+      <button onclick="s3()">Дальше</button>
+    </div>
+  `;
+}
+
+function s3() {
+  app.innerHTML = `
+    <div class="card">
+      <h1>Спасибо тебе</h1>
+      <p>
+        за смех,<br>
+        за разговоры,<br>
+        за поддержку<br>
+        и за то, что ты есть 💫
+      </p>
+      <button onclick="s4()">Ещё</button>
+    </div>
+  `;
+}
+
+function s4() {
+  startStars();
+  app.innerHTML = `
+    <div class="card">
+      <h1>С Днём Валентина 💖</h1>
+      <p>
+        Пусть у тебя будет
+        много радости,
+        тепла и людей рядом,
+        которые тебя ценят 🌷
+        <br><br>
+        — твоя подруга
+      </p>
+    </div>
+  `;
+}
+
+function startStars() {
+  setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.innerText = '✨';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (3 + Math.random()*3) + 's';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 6000);
+  }, 250);
+}
+
+s1();
+</script>
+
+</body>
+</html>
